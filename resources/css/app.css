@@ -1,0 +1,845 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* The Tawasul logo colour, whatever the theme. */
+    --color-logo: #0c4645;
+
+    /* An endless sideways scroll; components/motion/marquee.tsx. */
+    --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-brand: var(--brand);
+    --color-brand-muted: var(--brand-muted);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-accent: var(--brand-accent);
+
+    --color-primary-soft: var(--primary-soft);
+    --color-primary-ink: var(--primary-ink);
+
+    --color-canvas: var(--canvas);
+    --color-canvas-accent: var(--canvas-accent);
+
+    --color-select: var(--select);
+    --color-select-foreground: var(--select-foreground);
+    --color-select-soft: var(--select-soft);
+
+    --color-surface: var(--surface);
+    --color-elevated: var(--elevated);
+    --color-text-secondary: var(--text-secondary);
+    --color-subtle: var(--subtle);
+    --color-strong: var(--strong);
+    --color-paper: var(--paper);
+
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-foreground: var(--danger-foreground);
+    --color-info: var(--info);
+    --color-info-soft: var(--info-soft);
+    --color-info-foreground: var(--info-foreground);
+
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-inverse: var(--inverse);
+    --color-overlay: var(--overlay);
+    --color-inverse-foreground: var(--inverse-foreground);
+
+    --shadow-xs: var(--elevation-1);
+    --shadow-sm: var(--elevation-2);
+    --shadow-md: var(--elevation-3);
+    --shadow-lg: var(--elevation-4);
+
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.6 0.17 274);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+
+    /* Indigo, the same accent the admin uses. */
+    --brand: oklch(0.51 0.2 274);
+    --brand-muted: oklch(0.42 0.18 274);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.62 0.17 274);
+    --primary-soft: oklch(0.96 0.025 274);
+    --primary-ink: oklch(0.46 0.2 274);
+
+    /* The one background every page sits on: a near-white wash that lets
+       white cards read as raised without competing with them. The accent is
+       the deeper end, and is what shows around a public page's body. */
+    --canvas: oklch(0.985 0 0);
+    --canvas-accent: oklch(0.94 0 0);
+
+    /* The accent that marks a chosen option. */
+    --select: oklch(0.51 0.2 274);
+    --select-foreground: oklch(0.99 0 0);
+    --select-soft: oklch(0.96 0.025 274);
+
+    --sidebar: oklch(0.97 0.003 265);
+    --sidebar-foreground: oklch(0.3 0.012 265);
+    --sidebar-primary: oklch(0.51 0.2 274);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.935 0.005 265);
+    --sidebar-accent-foreground: oklch(0.21 0.012 265);
+    --sidebar-border: oklch(0.91 0.004 265);
+    --sidebar-ring: oklch(0.6 0.17 274);
+}
+
+/* Defaults for the tokens the admin design system adds. Outside the admin
+   they resolve to what Tailwind shipped, so public pages look as they did. */
+:root {
+    --surface: var(--card);
+    --elevated: var(--popover);
+    --text-secondary: var(--muted-foreground);
+    --subtle: var(--muted-foreground);
+    --strong: var(--border);
+    --paper: oklch(1 0 0);
+    --success: oklch(0.52 0.13 152);
+    --success-soft: oklch(0.962 0.035 155);
+    --success-foreground: oklch(0.985 0 0);
+    --warning: oklch(0.53 0.12 62);
+    --warning-soft: oklch(0.968 0.045 85);
+    --warning-foreground: oklch(0.985 0 0);
+    --danger: oklch(0.53 0.2 27);
+    --danger-soft: oklch(0.965 0.022 20);
+    --danger-foreground: oklch(0.985 0 0);
+    --info: oklch(0.52 0.13 245);
+    --info-soft: oklch(0.965 0.02 240);
+    --info-foreground: oklch(0.985 0 0);
+    --sidebar-muted: color-mix(
+        in oklch,
+        var(--sidebar-foreground) 60%,
+        transparent
+    );
+    --inverse: oklch(0.2 0.006 85);
+    --inverse-foreground: oklch(0.97 0.003 85);
+    --overlay: oklch(0 0 0 / 0.8);
+    --elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --elevation-2:
+        0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --elevation-3:
+        0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --elevation-4:
+        0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    /*
+     * Status, ranked: danger (errors, warnings) red, pending amber, info
+     * blue, success green. Lighter hues that read on the dark page, soft
+     * fills that stay dark, and dark text on the solid fills.
+     */
+    --success: oklch(0.74 0.14 152);
+    --success-soft: oklch(0.27 0.05 152);
+    --success-foreground: oklch(0.145 0 0);
+    --warning: oklch(0.8 0.13 75);
+    --warning-soft: oklch(0.28 0.05 70);
+    --warning-foreground: oklch(0.145 0 0);
+    --danger: oklch(0.71 0.17 24);
+    --danger-soft: oklch(0.27 0.07 24);
+    --danger-foreground: oklch(0.145 0 0);
+    --info: oklch(0.74 0.12 245);
+    --info-soft: oklch(0.27 0.05 245);
+    --info-foreground: oklch(0.145 0 0);
+    --destructive: var(--danger);
+    --destructive-foreground: var(--danger);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+
+    --brand: oklch(0.565 0.19 274);
+    --brand-muted: oklch(0.48 0.17 274);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.72 0.14 274);
+    --primary-soft: oklch(0.29 0.07 274);
+    --primary-ink: oklch(0.8 0.1 274);
+
+    --canvas: oklch(0.16 0 0);
+    --canvas-accent: oklch(0.12 0 0);
+
+    --select: oklch(0.565 0.19 274);
+    --select-foreground: oklch(0.99 0 0);
+    --select-soft: oklch(0.29 0.07 274);
+
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.16 0.006 265);
+    --sidebar-foreground: oklch(0.86 0.008 265);
+    --sidebar-primary: oklch(0.565 0.19 274);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.24 0.008 265);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+/*
+ * ─── Admin design system: monochrome ─────────────────────────────────────
+ *
+ * Every screen behind sign-in sets data-surface="admin" on <html> (in the
+ * Blade shell for the first paint, then from the sidebar layout), and these
+ * tokens take over. Components use only the semantic names (bg-card,
+ * text-muted-foreground, border-strong, bg-primary…), never raw colours.
+ *
+ * The whole admin is made of two colours, --ink and --paper. Light mode
+ * draws ink on paper, dark mode paper on ink; every grey is one of the two
+ * mixed into the other (or laid over it at an opacity). The one exception is
+ * status: danger (errors, warnings) is red, pending is amber, info is blue
+ * and success is green, and each also carries an icon (see StatusBadge).
+ */
+[data-surface='admin'] {
+    --ink: oklch(0.145 0 0); /* #0A0A0A */
+    --paper: oklch(1 0 0); /* #FFFFFF */
+
+    /* Which colour is "text" and which is "page"; the dark block swaps them. */
+    --fg: var(--ink);
+    --bg: var(--paper);
+
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji';
+    --radius: 0.5rem; /* sm 4 · md 6 · lg 8 · xl 12 · 2xl 16 */
+
+    color-scheme: light;
+
+    /* Surfaces: the rail sits a shade off the page; cards are pure paper. */
+    --sidebar: color-mix(in oklab, var(--fg) 2%, var(--bg)); /* ≈ #FAFAFA */
+    --background: var(--bg);
+    --canvas: var(--bg);
+    --canvas-accent: var(--bg);
+    --surface: var(--bg);
+    --card: var(--bg);
+    --elevated: var(--bg);
+    --popover: var(--bg);
+
+    /* Text: primary, secondary (78%) and muted (60%, still AA on paper). */
+    --foreground: var(--fg);
+    --card-foreground: var(--fg);
+    --popover-foreground: var(--fg);
+    --text-secondary: color-mix(in oklab, var(--fg) 78%, var(--bg));
+    --muted-foreground: color-mix(in oklab, var(--fg) 60%, var(--bg));
+    --subtle: color-mix(in oklab, var(--fg) 40%, var(--bg));
+
+    /* Fills: opaque mixes, so sticky headers never show rows through. */
+    --muted: color-mix(in oklab, var(--fg) 4%, var(--bg));
+    --secondary: color-mix(in oklab, var(--fg) 4%, var(--bg));
+    --secondary-foreground: var(--fg);
+    --accent: color-mix(in oklab, var(--fg) 5%, var(--bg));
+    --accent-foreground: var(--fg);
+
+    /* Lines: hairline 10%, inputs 14%, emphasis (hover, outlines) 24%. */
+    --border: color-mix(in oklab, var(--fg) 10%, transparent);
+    --input: color-mix(in oklab, var(--fg) 14%, transparent);
+    --strong: color-mix(in oklab, var(--fg) 24%, transparent);
+    --ring: var(--fg);
+
+    /* Primary is inverted: dark button on paper, paper button on dark. */
+    --primary: var(--fg);
+    --primary-foreground: var(--bg);
+    --primary-soft: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    --primary-ink: var(--fg);
+    --brand: var(--fg);
+    --brand-muted: color-mix(in oklab, var(--fg) 80%, var(--bg));
+    --brand-foreground: var(--bg);
+    --brand-accent: var(--fg);
+    --select: var(--fg);
+    --select-foreground: var(--bg);
+    --select-soft: color-mix(in oklab, var(--fg) 6%, var(--bg));
+
+    /*
+     * Status is the one place hue is allowed, ranked by priority: danger
+     * (errors, warnings, destructive actions) is red, warning (pending) is
+     * amber, info is blue, success is green. Each still carries an icon.
+     */
+    --success: oklch(0.52 0.13 152);
+    --success-soft: oklch(0.962 0.035 155);
+    --success-foreground: oklch(0.985 0 0);
+    --warning: oklch(0.53 0.12 62);
+    --warning-soft: oklch(0.968 0.045 85);
+    --warning-foreground: oklch(0.985 0 0);
+    --danger: oklch(0.53 0.2 27);
+    --danger-soft: oklch(0.965 0.022 20);
+    --danger-foreground: oklch(0.985 0 0);
+    --info: oklch(0.52 0.13 245);
+    --info-soft: oklch(0.965 0.02 240);
+    --info-foreground: oklch(0.985 0 0);
+    --destructive: var(--danger);
+    --destructive-foreground: var(--danger);
+
+    --sidebar-foreground: color-mix(in oklab, var(--fg) 72%, var(--bg));
+    --sidebar-muted: color-mix(in oklab, var(--fg) 58%, var(--bg));
+    --sidebar-primary: var(--fg);
+    --sidebar-primary-foreground: var(--bg);
+    --sidebar-accent: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    --sidebar-accent-foreground: var(--fg);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--fg);
+
+    --inverse: var(--fg);
+    --inverse-foreground: var(--bg);
+    --overlay: color-mix(in oklab, var(--ink) 40%, transparent);
+
+    /* Charts: one ink at falling strengths; series also differ by dash. */
+    --chart-1: var(--fg);
+    --chart-2: color-mix(in oklab, var(--fg) 65%, var(--bg));
+    --chart-3: color-mix(in oklab, var(--fg) 45%, var(--bg));
+    --chart-4: color-mix(in oklab, var(--fg) 28%, var(--bg));
+    --chart-5: color-mix(in oklab, var(--fg) 14%, var(--bg));
+
+    /* Light mode: very soft ink shadows. */
+    --elevation-1: 0 1px 2px 0 color-mix(in oklab, var(--ink) 4%, transparent);
+    --elevation-2:
+        0 1px 3px 0 color-mix(in oklab, var(--ink) 6%, transparent),
+        0 1px 2px -1px color-mix(in oklab, var(--ink) 4%, transparent);
+    --elevation-3:
+        0 8px 24px -6px color-mix(in oklab, var(--ink) 10%, transparent),
+        0 2px 6px -2px color-mix(in oklab, var(--ink) 5%, transparent);
+    --elevation-4: 0 24px 48px -12px
+        color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+/* Dark: paper on ink. Elevation comes from lighter surfaces and borders. */
+.dark[data-surface='admin'] {
+    --fg: var(--paper);
+    --bg: var(--ink);
+
+    color-scheme: dark;
+
+    --sidebar: var(--bg); /* #0A0A0A */
+    --card: color-mix(in oklab, var(--fg) 3%, var(--bg)); /* ≈ #111 */
+    --surface: var(--card);
+    --elevated: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    --popover: var(--elevated);
+
+    --muted: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    --secondary: color-mix(in oklab, var(--fg) 6%, var(--bg));
+    --accent: color-mix(in oklab, var(--fg) 8%, var(--bg));
+    --primary-soft: color-mix(in oklab, var(--fg) 9%, var(--bg));
+    --select-soft: color-mix(in oklab, var(--fg) 9%, var(--bg));
+    --sidebar-accent: color-mix(in oklab, var(--fg) 8%, var(--bg));
+
+    --strong: color-mix(in oklab, var(--fg) 26%, transparent);
+
+    /* Status: lighter hues that read on ink, with ink text on their fills. */
+    --success: oklch(0.74 0.14 152);
+    --success-soft: oklch(0.27 0.05 152);
+    --success-foreground: var(--ink);
+    --warning: oklch(0.8 0.13 75);
+    --warning-soft: oklch(0.28 0.05 70);
+    --warning-foreground: var(--ink);
+    --danger: oklch(0.71 0.17 24);
+    --danger-soft: oklch(0.27 0.07 24);
+    --danger-foreground: var(--ink);
+    --info: oklch(0.74 0.12 245);
+    --info-soft: oklch(0.27 0.05 245);
+    --info-foreground: var(--ink);
+
+    --overlay: color-mix(in oklab, var(--ink) 72%, transparent);
+
+    --elevation-1: 0 0 transparent;
+    --elevation-2: 0 0 transparent;
+    --elevation-3: 0 12px 32px -8px
+        color-mix(in oklab, var(--ink) 80%, transparent);
+    --elevation-4: 0 24px 56px -12px
+        color-mix(in oklab, var(--ink) 90%, transparent);
+}
+
+/* Headings run tight. */
+[data-surface='admin'] :is(h1, h2, h3) {
+    letter-spacing: -0.011em;
+}
+
+/*
+ * One focus treatment for everything in the admin: a 2px ring in the text
+ * colour (dark on light, white on dark), offset from the control. It is
+ * unlayered, so it wins over each component's own ring utilities.
+ */
+[data-surface='admin'] :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+[data-surface='admin'] ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
+}
+
+/* Controls are 40px tall in the admin (inputs, selects). */
+[data-surface='admin'] :is([data-slot='input'], [data-slot='select-trigger']) {
+    height: 2.5rem;
+    border-radius: 0.5rem;
+}
+
+/* Theme switches cross-fade briefly. The class is only on while switching,
+   so ordinary hovers keep their own timing. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition-property:
+        background-color, border-color, color, fill, stroke, box-shadow !important;
+    transition-duration: 200ms !important;
+    transition-timing-function: ease-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-surface='admin'] *,
+    [data-surface='admin'] *::before,
+    [data-surface='admin'] *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*
+ * A short sideways shudder, for a field that has just been refused. Used
+ * instead of an error message where the red state says enough on its own.
+ */
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@utility animate-shake {
+    animation: shake 0.4s ease-in-out;
+
+    /* Motion is the whole point here, so there is nothing to soften: for
+       anyone who has asked for less of it, drop the movement entirely. */
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/*
+ * A strip that scrolls without showing a scrollbar. Used by the floating
+ * bottom bars, where a bar's own scrollbar reads as a stray grey band.
+ */
+/*
+ * A thin scrollbar that only shows while the pointer is over the strip,
+ * for the sidebar and other quiet scroll areas.
+ */
+@utility scrollbar-quiet {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover,
+    &:focus-within {
+        scrollbar-color: var(--strong) transparent;
+    }
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    /*
+     * One background for the whole app, painted on the body rather than on
+     * each page. A page that drew its own left the body's colour showing
+     * wherever the page box did not reach, which read as two backgrounds.
+     * Fixed attachment keeps the wash still while long pages scroll.
+     */
+    body {
+        @apply bg-canvas text-foreground;
+
+        background-image: linear-gradient(
+            to bottom,
+            var(--canvas),
+            var(--canvas-accent)
+        );
+        background-attachment: fixed;
+    }
+}
+
+/*
+ * Confetti for the end of onboarding. Each piece sets its own --drift and
+ * --spin inline; the animation is skipped entirely for reduced-motion users.
+ */
+@keyframes confetti-fall {
+    0% {
+        transform: translate3d(0, -12vh, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(var(--drift, 0), 112vh, 0)
+            rotate(var(--spin, 720deg));
+        opacity: 0;
+    }
+}
+
+/*
+ * Admin tables: rows fade up one after another as a list loads or a page
+ * changes. Only when the visitor has not asked for reduced motion.
+ */
+@keyframes row-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-surface='admin'] [data-slot='table-body'] > tr {
+        animation: row-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(2) {
+        animation-delay: 30ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(3) {
+        animation-delay: 60ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(4) {
+        animation-delay: 90ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(5) {
+        animation-delay: 120ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(6) {
+        animation-delay: 150ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(7) {
+        animation-delay: 180ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(8) {
+        animation-delay: 210ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(9) {
+        animation-delay: 240ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(10) {
+        animation-delay: 270ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(11) {
+        animation-delay: 300ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(12) {
+        animation-delay: 330ms;
+    }
+    [data-surface='admin'] [data-slot='table-body'] > tr:nth-child(n + 13) {
+        animation-delay: 360ms;
+    }
+}
+
+/*
+ * A part of the page with its own theme, such as the always-dark showcase
+ * beside the sign-in form (class="dark" data-surface="admin"). The colour
+ * utilities read the --color-* values that @theme works out once, on the
+ * root; marking an element with data-theme-scope works them out again there,
+ * from its own palette.
+ */
+[data-theme-scope] {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-brand: var(--brand);
+    --color-brand-muted: var(--brand-muted);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-accent: var(--brand-accent);
+    --color-primary-soft: var(--primary-soft);
+    --color-primary-ink: var(--primary-ink);
+    --color-canvas: var(--canvas);
+    --color-canvas-accent: var(--canvas-accent);
+    --color-select: var(--select);
+    --color-select-foreground: var(--select-foreground);
+    --color-select-soft: var(--select-soft);
+    --color-surface: var(--surface);
+    --color-elevated: var(--elevated);
+    --color-text-secondary: var(--text-secondary);
+    --color-subtle: var(--subtle);
+    --color-strong: var(--strong);
+    --color-paper: var(--paper);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-foreground: var(--danger-foreground);
+    --color-info: var(--info);
+    --color-info-soft: var(--info-soft);
+    --color-info-foreground: var(--info-foreground);
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-inverse: var(--inverse);
+    --color-overlay: var(--overlay);
+    --color-inverse-foreground: var(--inverse-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * The sign-in and sign-up card (AuthShell): roomier fields than the app's
+ * dense forms, and saved logins filled in without the browser's own tint.
+ */
+[data-auth-form] [data-slot='input'] {
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    padding-inline: 0.875rem;
+    font-size: 15px;
+}
+
+[data-auth-form] form {
+    gap: 1.375rem;
+}
+
+[data-auth-form] input:-webkit-autofill,
+[data-auth-form] input:-webkit-autofill:hover,
+[data-auth-form] input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    /* Holds off the tint rather than painting over it with a box-shadow,
+       which is what draws the focus ring. */
+    transition: background-color 600000s 0s;
+}
+
+/*
+ * Right to left (Arabic).
+ *
+ * Layout mirrors itself: spacing, positions and borders use logical
+ * utilities (ms-/me-, ps-/pe-, start-/end-, text-start…), which follow the
+ * page's dir. What is left here is what logical utilities cannot express.
+ */
+
+/* Arrows and chevrons point the way the page reads. */
+[dir='rtl']
+    :is(
+        .lucide-arrow-right,
+        .lucide-arrow-left,
+        .lucide-chevron-right,
+        .lucide-chevron-left,
+        .lucide-chevrons-right,
+        .lucide-chevrons-left,
+        .lucide-arrow-up-right,
+        .lucide-arrow-down-right,
+        .lucide-move-right,
+        .lucide-corner-down-right,
+        .lucide-log-out,
+        .lucide-log-in,
+        .lucide-send,
+        .lucide-send-horizontal,
+        .lucide-reply
+    ) {
+    transform: scaleX(-1);
+}
+
+/*
+ * Arabic letters join up, and tracking (the tight headlines, the spaced-out
+ * small caps) pulls them apart. Arabic also has no upper case to space out.
+ */
+[dir='rtl'] body,
+[dir='rtl'] body * {
+    letter-spacing: normal !important;
+}
+
+/*
+ * Inter and Instrument Sans have no Arabic letters, so name fonts that do
+ * before the system fallback: Segoe UI on Windows, SF Arabic / Geeza Pro on
+ * Apple devices, Noto Sans Arabic on Android and Linux.
+ */
+:root[lang='ar'] {
+    --font-sans:
+        'Inter', 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic',
+        'Noto Naskh Arabic', Tahoma, ui-sans-serif, system-ui, sans-serif;
+}
+
+[lang='ar'] body {
+    /* Arabic reads better with a touch more line height. */
+    line-height: 1.6;
+}
+
+/*
+ * The ring around a profile photo with an unseen story or post: a soft glow
+ * that breathes, so it reads as "something new" without moving the photo.
+ * Still for anyone who has asked for less motion.
+ */
+@keyframes story-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 10px -2px rgb(244 63 94 / 0.55);
+    }
+
+    50% {
+        box-shadow: 0 0 22px 2px rgb(217 70 239 / 0.6);
+    }
+}
+
+.story-ring {
+    box-shadow: 0 0 14px -2px rgb(244 63 94 / 0.55);
+    animation: story-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-ring {
+        animation: none;
+    }
+}
