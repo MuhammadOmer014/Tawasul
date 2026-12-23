@@ -2,13 +2,22 @@
 
 namespace App\Http\Requests\Onboarding;
 
-use App\Onboarding\OnboardingSession;
-use App\Support\ProfileCategories;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class CategoryRequest extends FormRequest
 {
+    /**
+     * Tidy the spacing of a typed category before it is checked.
+     */
+    protected function prepareForValidation(): void
+    {
+        $category = $this->input('category');
+
+        if (is_string($category)) {
+            $this->merge(['category' => trim((string) preg_replace('/\s+/u', ' ', $category))]);
+        }
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -17,10 +26,8 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category' => [
-                'required',
-                Rule::in(ProfileCategories::for((new OnboardingSession($this))->accountType())),
-            ],
+            // One of ours, or the person's own words when nothing fits.
+            'category' => ['required', 'string', 'max:60'],
         ];
     }
 
@@ -33,7 +40,7 @@ class CategoryRequest extends FormRequest
     {
         return [
             'category.required' => __('Pick the option that fits you best.'),
-            'category.in' => __('That is not one of the available options.'),
+            'category.max' => __('Enter at most 60 characters.'),
         ];
     }
 }

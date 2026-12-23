@@ -36,6 +36,8 @@ final class ProfileCategories
         'Life Coach', 'Consultant', 'Artist', 'Musician', 'Fitness Trainer',
         'Nutritionist', 'Financial Advisor', 'Real Estate Agent', 'Lawyer',
         'Accountant',
+        // The rest are found by searching or under "Show all".
+        'Doctor', 'Dentist', 'Nurse', 'Pharmacist', 'Physiotherapist', 'Psychologist', 'Veterinarian', 'Teacher', 'Tutor', 'Professor', 'Student', 'Architect', 'Interior Designer', 'Civil Engineer', 'Mechanical Engineer', 'Electrical Engineer', 'UX/UI Designer', 'Mobile App Developer', 'Data Scientist', 'IT Consultant', 'Cybersecurity Specialist', 'Product Manager', 'Project Manager', 'Entrepreneur', 'Business Owner', 'Founder / CEO', 'Sales Manager', 'Sales Representative', 'Marketing Manager', 'Brand Strategist', 'HR Manager', 'Recruiter', 'Tax Advisor', 'Insurance Agent', 'Banker', 'Notary', 'Translator', 'Journalist', 'Author', 'Influencer', 'Podcaster', 'DJ', 'Actor', 'Model', 'Event Planner', 'Wedding Planner', 'Makeup Artist', 'Hair Stylist', 'Beauty Therapist', 'Fashion Designer', 'Tailor', 'Jeweller', 'Florist', 'Chef', 'Baker', 'Yoga Instructor', 'Travel Agent', 'Tour Guide', 'Electrician', 'Plumber', 'Carpenter', 'Mechanic', 'Driver', 'Pilot', 'Car Dealer', 'Public Speaker',
     ];
 
     /**
@@ -49,6 +51,11 @@ final class ProfileCategories
             ? self::INDUSTRIES
             : self::PROFESSIONS;
     }
+
+    /**
+     * How many options are shown before the rest are folded away.
+     */
+    public const SHOWN_FIRST = 20;
 
     /**
      * The headline shown directly above the options.
