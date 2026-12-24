@@ -25,6 +25,8 @@ class CategoryController extends Controller
         return $this->renderStep($onboarding, OnboardingStep::Category, 'onboarding/category', [
             'question' => ProfileCategories::questionFor($accountType),
             'categories' => ProfileCategories::for($accountType),
+            'shownFirst' => ProfileCategories::SHOWN_FIRST,
+            'isCompany' => $accountType?->ownsCompany() === true,
             'selected' => $onboarding->value('category'),
         ]);
     }

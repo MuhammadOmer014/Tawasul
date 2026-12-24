@@ -135,12 +135,39 @@ class OnboardingFlowTest extends TestCase
             ->assertRedirect(route('onboarding.username'));
     }
 
-    public function test_a_company_cannot_pick_a_profession(): void
+    public function test_a_profession_not_on_the_list_can_be_typed(): void
     {
-        $this->walkTo(OnboardingStep::Category, 'company');
+        $this->walkTo(OnboardingStep::Category);
 
-        $this->post(route('onboarding.category.store'), ['category' => 'Photographer'])
+        $this->post(route('onboarding.category.store'), ['category' => '  Drone   pilot '])
+            ->assertRedirect(route('onboarding.username'));
+
+        $this->get(route('onboarding.category'))
+            ->assertInertia(fn ($page) => $page->where('selected', 'Drone pilot'));
+    }
+
+    public function test_a_category_has_to_be_given_and_kept_short(): void
+    {
+        $this->walkTo(OnboardingStep::Category);
+
+        $this->post(route('onboarding.category.store'), ['category' => '   '])
             ->assertSessionHasErrors('category');
+
+        $this->post(route('onboarding.category.store'), ['category' => str_repeat('a', 61)])
+            ->assertSessionHasErrors('category');
+    }
+
+    public function test_the_picker_offers_the_longer_list_of_professions(): void
+    {
+        $this->walkTo(OnboardingStep::Category);
+
+        $this->get(route('onboarding.category'))
+            ->assertInertia(fn ($page) => $page
+                ->where('categories.0', 'Freelance Writer')
+                ->where('categories', fn ($list) => count($list) > 60 && collect($list)->contains('Doctor'))
+                ->where('shownFirst', 20)
+                ->where('isCompany', false)
+            );
     }
 
     // Username
